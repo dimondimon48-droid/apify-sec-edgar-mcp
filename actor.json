@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "sec-edgar-mcp-intelligence",
+  "title": "SEC EDGAR Filings, Financials & Search (MCP-Ready)",
+  "description": "Fast, zero-browser SEC EDGAR API Actor returning normalized XBRL financials (Revenue, Net Income, Assets, Cash, Debt, EPS), recent filings with direct URLs, full-text EFTS search, and compact Markdown summaries built for AI agents & MCP.",
+  "version": "1.0.0",
+  "buildTag": "latest",
+  "minMemoryMbytes": 128,
+  "dockerfile": "./Dockerfile",
+  "input": "./input_schema.json",
+  "readme": "./README.md",
+  "defaultRunOptions": {
+    "memoryMbytes": 256,
+    "timeoutSecs": 300
+  }
+}

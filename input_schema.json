@@ -1,0 +1,79 @@
+{
+  "title": "SEC EDGAR MCP Intelligence Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "Choose 'company' to fetch normalized XBRL financials & recent filings by ticker/CIK, or 'search' to run a full-text search across SEC EDGAR filings via EFTS.",
+      "enum": ["company", "search"],
+      "enumTitles": ["Company Financials & Filings", "Full-Text EFTS Filing Search"],
+      "default": "company",
+      "editor": "select"
+    },
+    "tickers": {
+      "title": "Tickers or CIKs",
+      "type": "array",
+      "description": "Used in 'company' mode. Stock tickers (e.g., AAPL, NVDA, MSFT) or numeric CIKs.",
+      "default": ["AAPL"],
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "formTypes": {
+      "title": "SEC Form Types",
+      "type": "array",
+      "description": "Filter filings by form type (e.g., 10-K, 10-Q, 8-K, 4, D, S-1). Leave empty to include all forms.",
+      "default": ["10-K", "10-Q", "8-K"],
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "maxFilingsPerCompany": {
+      "title": "Max Filings Per Company",
+      "type": "integer",
+      "description": "Maximum number of matching recent filings returned per ticker/CIK in 'company' mode.",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 50
+    },
+    "includeFinancials": {
+      "title": "Include Normalized XBRL Financials",
+      "type": "boolean",
+      "description": "When true in 'company' mode, extracts latest reported Revenue, Net Income, Total Assets, Cash, Long-Term Debt, and Diluted EPS from SEC XBRL companyfacts.",
+      "default": true
+    },
+    "includeMarkdownSummary": {
+      "title": "Include LLM / MCP Markdown Summary",
+      "type": "boolean",
+      "description": "When true, attaches a concise, token-efficient markdown_summary string ideal for Claude, Cursor, LangGraph, n8n, and MCP clients.",
+      "default": true
+    },
+    "searchQuery": {
+      "title": "Full-Text Search Query",
+      "type": "string",
+      "description": "Used in 'search' mode. Keywords or phrases to search across SEC EDGAR filings via EFTS (e.g., \"artificial intelligence\", \"data center capex\").",
+      "default": "",
+      "editor": "textfield"
+    },
+    "maxSearchResults": {
+      "title": "Max Search Results",
+      "type": "integer",
+      "description": "Maximum number of filing hits to return in 'search' mode.",
+      "default": 20,
+      "minimum": 1,
+      "maximum": 100
+    },
+    "contactEmail": {
+      "title": "Polite SEC User-Agent Contact (Optional)",
+      "type": "string",
+      "description": "Optional email included in the SEC-required User-Agent header. Defaults to a neutral project contact if left blank.",
+      "default": "",
+      "editor": "textfield"
+    }
+  },
+  "required": ["mode"]
+}

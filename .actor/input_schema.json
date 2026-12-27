@@ -55,7 +55,7 @@
     "searchQuery": {
       "title": "Full-Text Search Query",
       "type": "string",
-      "description": "Used in 'search' mode. Keywords or phrases to search across SEC EDGAR filings via EFTS (e.g., "artificial intelligence", "data center capex").",
+      "description": "Used in 'search' mode. Keywords or phrases to search across SEC EDGAR filings via EFTS (e.g., artificial intelligence, data center capex).",
       "default": "",
       "editor": "textfield"
     },

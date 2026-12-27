@@ -1,0 +1,14 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "SEC EDGAR Filings & Financials Output",
+  "description": "Structured SEC EDGAR company profiles, normalized XBRL financials, and filing search hits.",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "SEC EDGAR Records",
+      "description": "Dataset items containing normalized XBRL financials, recent filings with direct SEC URLs, EFTS search hits, and Markdown summaries.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

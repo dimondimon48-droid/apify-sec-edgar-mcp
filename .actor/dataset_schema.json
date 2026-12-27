@@ -1,0 +1,36 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "record_type": { "type": "string", "description": "company_profile or filing_search_hit." },
+      "cik": { "type": "string", "description": "10-digit zero-padded SEC CIK." },
+      "ticker": { "type": "string", "description": "Primary ticker symbol." },
+      "company_name": { "type": "string", "description": "Company legal name." },
+      "sic_description": { "type": "string", "description": "SEC industry classification." },
+      "recent_filings_count": { "type": "integer", "description": "Number of returned filings." },
+      "source_url": { "type": "string", "description": "Direct SEC EDGAR link." },
+      "markdown_summary": { "type": "string", "description": "LLM-ready Markdown summary." }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "SEC EDGAR Overview",
+      "transformation": {
+        "fields": ["ticker", "company_name", "cik", "sic_description", "recent_filings_count", "source_url"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "ticker": { "label": "Ticker", "format": "text" },
+          "company_name": { "label": "Company", "format": "text" },
+          "cik": { "label": "CIK", "format": "text" },
+          "sic_description": { "label": "Sector", "format": "text" },
+          "recent_filings_count": { "label": "Filings", "format": "number" },
+          "source_url": { "label": "SEC URL", "format": "link" }
+        }
+      }
+    }
+  }
+}
